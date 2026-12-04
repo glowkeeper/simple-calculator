@@ -56,6 +56,8 @@ export const App = () => {
 
   const handleCalculate = (event) => {
     event?.preventDefault();
+    // nothing new to work out, so leave any answer and working on screen
+    if (!calculation) return;
     const result = calculate(calculation);
     setCalculation("");
     setAnswer(result === null ? "Error" : String(result))

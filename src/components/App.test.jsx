@@ -66,6 +66,18 @@ test('displays a zero result', () => {
   expect(container.querySelector('#display').value).toBe('0');
 });
 
+test('pressing equals with nothing new keeps the answer and its working', () => {
+  click('2', '+', '3', '=', '=');
+  expect(container.querySelector('#display').value).toBe('5');
+  expect(container.querySelector('.result').textContent).toContain('5');
+  expect(container.querySelectorAll('.tape-entry').length).toBe(1);
+});
+
+test('pressing equals on an empty calculator does nothing', () => {
+  click('=');
+  expect(container.querySelector('#display').value).toBe('');
+});
+
 test('displays an error for an incomplete expression', () => {
   click('2', '+', '=');
   expect(container.querySelector('#display').value).toBe('Error');
@@ -149,6 +161,11 @@ describe('physical keyboard', () => {
     type('2', '+', '3');
     expect(display()).toBe('2 + 3');
     type('Enter');
+    expect(display()).toBe('5');
+  });
+
+  test('pressing Enter again keeps the answer', () => {
+    type('2', '+', '3', 'Enter', 'Enter');
     expect(display()).toBe('5');
   });
 
